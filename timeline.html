@@ -1,0 +1,511 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Russia's Olympic Journey Timeline (Icons & Gradients)</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@400;700;900&display=swap" rel="stylesheet">
+    
+    <style>
+        /* ==================================== */
+        /* BASE CSS STYLES */
+        /* ==================================== */
+
+        body {
+            font-family: 'Red Hat Display', Arial, sans-serif;
+            background-color: #121212; 
+            color: #f4f4f9; 
+            margin: 0;
+            padding: 0;
+            text-align: center;
+        }
+
+        /* --- HEADER STYLING (Background Image and Overlay) --- */
+        header {
+            padding: 60px 20px; 
+            background-image: 
+                /* Subtle Dark Overlay for Text Readability */
+                linear-gradient(rgba(18, 18, 18, 0.7), rgba(18, 18, 18, 0.7)), 
+                /* Placeholder Background Image */
+                url('https://placehold.co/1920x400/222222/4fc3f7?text=OLYMPIC+ARENA'); 
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            min-height: 200px;
+        }
+
+        h1 {
+            color: #4fc3f7; 
+            font-size: 2.8em; 
+            font-weight: 900; 
+            letter-spacing: 2px;
+            margin: 0;
+            text-transform: uppercase; 
+            text-shadow: 0 0 15px rgba(0, 0, 0, 1); 
+        }
+
+        /* --- INTRODUCTORY SECTION STYLING --- */
+        .intro-section {
+            max-width: 800px;
+            margin: 50px auto;
+            padding: 30px;
+            background-color: #1e1e1e; 
+            border-radius: 10px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.5);
+            border-top: 3px solid #4fc3f7;
+            text-align: left;
+        }
+
+        .intro-section h2 {
+            color: #ffffff;
+            font-size: 1.8em;
+            margin-top: 0;
+            border-bottom: 2px solid #37474f;
+            padding-bottom: 10px;
+            margin-bottom: 15px;
+            font-weight: 700;
+        }
+
+        .intro-section p {
+            font-size: 1.1em;
+            line-height: 1.7;
+            margin-bottom: 15px;
+            font-weight: 400;
+        }
+
+        .intro-section strong {
+            color: #ff0000; 
+        }
+
+        /* --- TIMELINE STRUCTURE --- */
+        .timeline {
+            position: relative;
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 0 10px 40px; 
+        }
+
+        /* The SINGLE VERTICAL LINE (Solid White, uninterrupted from top to bottom) */
+        .timeline::after {
+            content: '';
+            position: absolute;
+            width: 6px;
+            background-color: #ffffff; 
+            top: 0;
+            bottom: 0;
+            left: 50%;
+            margin-left: -3px; 
+            z-index: 1; 
+        }
+        
+        .timeline::before {
+            content: none;
+        }
+
+
+        /* --- Timeline Events (Boxes) --- */
+        .timeline-event {
+            padding: 10px 40px;
+            position: relative;
+            background-color: inherit;
+            width: 45%; 
+            margin-bottom: 20px;
+            z-index: 3;
+        }
+
+        /* Positions events on the left side (Pushed FURTHER LEFT) */
+        .timeline-event:nth-child(even) {
+            left: 0;
+            margin-left: -5%; /* Pushes the box far left, creating a wide gap */
+        }
+
+        /* Positions events on the right side (TIGHT ALIGNMENT, preserved) */
+        .timeline-event:nth-child(odd) {
+            left: 50%; 
+            margin-left: 0.75%; /* Optimized tight margin */
+        }
+        
+        /* Remove the obsolete marker rules */
+        .timeline-event::after,
+        .timeline-event:nth-child(odd)::after {
+            content: none; 
+        }
+
+
+        /* --- Box Content & Hover Effect --- */
+        .timeline-content {
+            padding: 20px 30px;
+            color: #f4f4f9;
+            position: relative;
+            border-radius: 6px;
+            box-shadow: 0 3px 15px rgba(0, 0, 0, 0.5);
+            max-height: 120px; 
+            overflow: hidden;
+            transition: max-height 0.6s ease-out, background-color 0.3s;
+            /* Added Subtle Background Gradient */
+            background-image: linear-gradient(145deg, rgba(255, 255, 255, 0.05) 0%, rgba(0, 0, 0, 0.05) 100%);
+        }
+
+        .timeline-event:hover .timeline-content {
+            max-height: 800px; 
+            transition: max-height 0.6s ease-in, background-color 0.3s;
+        }
+
+        .year-label {
+            font-size: 1.3em;
+            font-weight: 700;
+            color: #4fc3f7;
+            display: block;
+            margin-bottom: 5px;
+        }
+
+        .title {
+            font-size: 1.2em;
+            font-weight: 700;
+            margin-top: 5px;
+            margin-bottom: 10px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid #455a64;
+        }
+
+        /* --- Details and Icon Styling --- */
+        .details {
+            opacity: 0; 
+            transition: opacity 0.4s 0.2s; 
+            text-align: left;
+            line-height: 1.7; 
+            font-size: 0.95em;
+        }
+
+        .details p {
+            margin-top: 5px;
+            margin-bottom: 5px;
+        }
+
+        .timeline-event:hover .details {
+            opacity: 1;
+        }
+
+        /* --- Arrow Pointers for the boxes (snugly against the line) --- */
+        
+        /* Left side arrow */
+        .timeline-event:nth-child(even) .timeline-content::before {
+            content: " ";
+            position: absolute;
+            top: 22px;
+            right: -15px; 
+            border-width: 10px 0 10px 10px; 
+            border-color: transparent transparent transparent #37474f; 
+        }
+
+        /* Right side arrow */
+        .timeline-event:nth-child(odd) .timeline-content::before {
+            content: " ";
+            position: absolute;
+            top: 22px;
+            left: -15px; 
+            border-width: 10px 10px 10px 0; 
+            border-color: transparent #37474f transparent transparent; 
+        }
+        
+        /* Neutral hover arrow colors */
+        .timeline-event.neutral:nth-child(even):hover .timeline-content::before {
+            border-color: transparent transparent transparent #455a64;
+        }
+        .timeline-event.neutral:nth-child(odd):hover .timeline-content::before {
+            border-color: transparent #455a64 transparent transparent;
+        }
+
+
+        /* --- Timeline Colors: BEFORE (Neutral) --- */
+        .timeline-event.neutral .timeline-content {
+            background-color: #37474f; 
+        }
+        .timeline-event.neutral:hover .timeline-content {
+            background-color: #455a64; 
+        }
+
+
+        /* --- Timeline Divider (The Solid, Extra Thick Red Stripe) --- */
+        .timeline-divider-container {
+            position: relative;
+            width: 100%;
+            text-align: center;
+            margin: 40px 0; 
+            z-index: 5; 
+            background-color: red; 
+            padding: 70px 0; 
+            box-shadow: 0 0 40px rgba(255, 0, 0, 1); 
+        }
+
+        .timeline-divider {
+            display: none;
+        }
+
+        .divider-text {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            display: block; 
+            width: 90%; 
+            color: white; 
+            font-weight: 900; 
+            font-size: 1.7em; 
+            line-height: 1.3;
+            text-shadow: 0 0 10px rgba(0, 0, 0, 1); 
+        }
+        
+        /* --- Timeline Colors: AFTER (Red Reaction) --- */
+        .timeline-event.reaction .timeline-content {
+            background-color: #b71c1c; 
+        }
+
+        .timeline-event.reaction:hover .timeline-content {
+            background-color: #d32f2f; 
+        }
+
+        /* Adjust the arrow colors for the Red Reaction boxes */
+        .timeline-event.reaction:nth-child(even) .timeline-content::before {
+            border-color: transparent transparent transparent #b71c1c;
+        }
+        .timeline-event.reaction:nth-child(odd) .timeline-content::before {
+            border-color: transparent #b71c1c transparent transparent;
+        }
+
+        /* Adjust hover arrow colors */
+        .timeline-event.reaction:nth-child(even):hover .timeline-content::before {
+            border-color: transparent transparent transparent #d32f2f;
+        }
+        .timeline-event.reaction:nth-child(odd):hover .timeline-content::before {
+            border-color: transparent #d32f2f transparent transparent;
+        }
+
+
+        /* --- Responsive Adjustments for smaller screens --- */
+        @media screen and (max-width: 600px) {
+            .timeline::after {
+                left: 31px; 
+            }
+            .timeline-event {
+                width: 100%; 
+                padding-left: 70px; 
+                padding-right: 25px;
+                left: 0; 
+                margin-left: 0;
+            }
+            
+            .timeline-event:nth-child(odd) {
+                left: 0; 
+                margin-left: 0;
+            }
+            
+            .timeline-content::before {
+                left: 60px;
+                border-width: 10px 10px 10px 0;
+            }
+            
+            .timeline-event:nth-child(even) .timeline-content::before {
+                 content: none;
+            }
+
+            .divider-text {
+                font-size: 1.3em; 
+            }
+            
+            .timeline-divider-container {
+                padding: 50px 0; 
+            }
+            
+            .intro-section {
+                padding: 20px;
+                margin-bottom: 30px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>OLYMPIC POWER TO PARIAH: RUSSIA'S HISTORY</h1>
+    </header>
+
+    <div class="intro-section">
+        <h2>From Soviet Successor to Isolated Competitor</h2>
+        <p>Modern Russia began its independent Olympic journey in 1994, inheriting a legacy of sporting excellence from the Soviet Union. For nearly three decades, the nation was a powerhouse, consistently ranking among the top medal contenders in both Winter and Summer Games.</p>
+        <p>This period was characterized by athletic dominance, major events hosted on home soil (Sochi 2014), and increasing scrutiny due to **state-sponsored doping programs**, which led to sanctions and partial bans (Rio 2016, Tokyo 2021).</p>
+        <p>The timeline below is split by the **February 2022 invasion of Ukraine**, showcasing the sharp transition from contested participation to international exclusion and the subsequent global reaction.</p>
+    </div>
+
+
+    <div class="timeline">
+
+        <div class="timeline-event neutral" data-year="1994" data-event-type="Winter Games">
+            <div class="timeline-content">
+                <span class="year-label">1994</span>
+                <p class="title">🎿 Lillehammer Winter Games: Post-Soviet Debut</p>
+                <div class="details">
+                    <p><strong>Context:</strong> Russia’s first appearance as an independent nation following the dissolution of the USSR. Topped the medal table on debut.</p>
+                    <p><strong>Performance:</strong> Demonstrated strength in Figure Skating and Cross-Country Skiing. Pairs Skaters Ekaterina Gordeeva & Sergei Grinkov defended their title.</p>
+                    <p><strong>Medals:</strong> Gold 11 / Silver 8 / Bronze 4 (Total 23)</p>
+                    <p><strong>Key Fact:</strong> Russia finished first in the gold medal count, signaling immediate post-Soviet dominance.</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="timeline-event neutral" data-year="1996" data-event-type="Summer Games">
+            <div class="timeline-content">
+                <span class="year-label">1996</span>
+                <p class="title">💪 Atlanta Summer Games: Wrestling & Gymnastics Power</p>
+                <div class="details">
+                    <p><strong>Context:</strong> First Summer Games as an independent team, competing in Atlanta, USA.</p>
+                    <p><strong>Performance:</strong> Dominance in Wrestling (Alexander Karelin and Buvaisar Saitiev won Gold) and women's Gymnastics (Svetlana Khorkina's first Olympic Gold).</p>
+                    <p><strong>Medals:</strong> Gold 26 / Silver 21 / Bronze 16 (Total 63)</p>
+                    <p><strong>Key Fact:</strong> Ranked 2nd in the gold medal count, narrowly beating Germany.</p>
+                </div>
+            </div>
+        </div>
+        
+        <div class="timeline-event neutral" data-year="1998" data-event-type="Winter Games">
+            <div class="timeline-content">
+                <span class="year-label">1998</span>
+                <p class="title">🏒 Nagano Winter Games: Ice Hockey Silver</p>
+                <div class="details">
+                    <p><strong>Context:</strong> Notable performances across figure skating, cross-country skiing, and biathlon.</p>
+                    <p><strong>Performance:</strong> High-profile event was the final loss in Men’s Ice Hockey to the Czech Republic.</p>
+                    <p><strong>Medals:</strong> Gold 9 / Silver 6 / Bronze 3 (Total 18)</p>
+                    <p><strong>Key Fact:</strong> Placed 3rd in the gold medal count, showing stability in winter sports despite stiff European competition.</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="timeline-event neutral" data-year="2000" data-event-type="Summer Games">
+            <div class="timeline-content">
+                <span class="year-label">2000</span>
+                <p class="title">🤸 Sydney Summer Games: Alexei Nemov's Peak</p>
+                <div class="details">
+                    <p><strong>Context:</strong> One of Russia's most successful Summer Games by total medal count (89).</p>
+                    <p><strong>Performance:</strong> Gymnastic star Alexei Nemov won 6 medals (2 Gold, 1 Silver, 3 Bronze). Swimming legend Alexander Popov won two Golds.</p>
+                    <p><strong>Medals:</strong> Gold 32 / Silver 28 / Bronze 29 (Total 89)</p>
+                    <p><strong>Key Fact:</strong> Vladimir Putin met with the team afterwards, emphasizing the political importance of sporting success.</p>
+                </div>
+            </div>
+        </div>
+        
+        <div class="timeline-event neutral" data-year="2004" data-event-type="Summer Games">
+            <div class="timeline-content">
+                <span class="year-label">2004</span>
+                <p class="title">🚨 Athens Summer Games: High Count, Deepening Scrutiny</p>
+                <div class="details">
+                    <p><strong>Context:</strong> Competition held at the historical home of the Olympics. Russian team was still robust.</p>
+                    <p><strong>Performance:</strong> Maintained high ranking, particularly in combat sports and rhythmic gymnastics (dominated by Alina Kabaeva).</p>
+                    <p><strong>Medals:</strong> Gold 28 / Silver 26 / Bronze 36 (Total 90)</p>
+                    <p><strong>Key Fact:</strong> Several Russian medalists from this year were later disqualified after re-testing samples, confirming early systemic issues.</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="timeline-event neutral" data-year="2014" data-event-type="Winter Games">
+            <div class="timeline-content">
+                <span class="year-label">2014</span>
+                <p class="title">💊 Sochi Winter Games: Host Nation Scandal</p>
+                <div class="details">
+                    <p><strong>Context:</strong> Hosted on home soil, initially regarded as a huge national triumph by topping the medal table.</p>
+                    <p><strong>Performance:</strong> Set a national record for Winter Games medals (33 total).</p>
+                    <p><strong>Medals (Final Count):</strong> Gold 10 / Silver 10 / Bronze 9 (Total 29)</p>
+                    <p><strong>Key Fact:</strong> Later revelations by the McLaren Report exposed a **state-sponsored doping program**, leading to retroactive disqualifications and international sanctions.</p>
+                </div>
+            </div>
+        </div>
+        
+        <div class="timeline-event neutral" data-year="2016" data-event-type="Summer Games">
+            <div class="timeline-content">
+                <span class="year-label">2016</span>
+                <p class="title">🚫 Rio Summer Games: Partial Ban and IOC Sanctions</p>
+                <div class="details">
+                    <p><strong>Context:</strong> The IOC allowed individual sports federations to decide participation following the Sochi doping scandal findings.</p>
+                    <p><strong>Performance:</strong> The full Russian Track and Field team was banned. Team size was significantly reduced across the board.</p>
+                    <p><strong>Medals:</strong> Gold 19 / Silver 17 / Bronze 20 (Total 56)</p>
+                    <p><strong>Key Fact:</strong> Russia was forced to compete without its official team name, flag, or anthem for subsequent Olympics (2018, 2021).</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="timeline-event neutral" data-year="2021" data-event-type="Summer Games">
+            <div class="timeline-content">
+                <span class="year-label">2021</span>
+                <p class="title">🇷🇺 Tokyo Summer Games: The ROC Era</p>
+                <div class="details">
+                    <p><strong>Context:</strong> Russia competed as "ROC" (Russian Olympic Committee), adhering to Court of Arbitration for Sport (CAS) sanctions. Final contested participation before the 2022 invasion.</p>
+                    <p><strong>Performance:</strong> Maintained a strong presence despite the restrictions.</p>
+                    <p><strong>Medals:</strong> Gold 20 / Silver 28 / Bronze 23 (Total 71)</p>
+                    <p><strong>Key Fact:</strong> Gold medal winners received music by Tchaikovsky instead of the Russian national anthem during ceremonies.</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="timeline-divider-container">
+            <div class="divider-text">FEBRUARY 2022 - INVASION OF UKRAINE: THE GLOBAL SPORTS CENSOR</div>
+        </div>
+        
+        <div class="timeline-event reaction" data-year="Feb 28, 2022" data-event-type="IOC Recommendation">
+            <div class="timeline-content">
+                <span class="year-label">Feb 2022</span>
+                <p class="title">🛑 IOC Recommends Total Ban on Competitions</p>
+                <div class="details">
+                    <p><strong>Action:</strong> The IOC Executive Board recommends International Federations **exclude** Russian and Belarusian athletes and officials from all international competitions.</p>
+                    <p><strong>Impact:</strong> This recommendation was immediately adopted by nearly all major sporting bodies, effectively isolating the nations from global sport.</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="timeline-event reaction" data-year="Mar 2022" data-event-type="Paralympics Ban">
+            <div class="timeline-content">
+                <span class="year-label">Mar 2022</span>
+                <p class="title">❌ Winter Paralympics Exclusion (Beijing)</p>
+                <div class="details">
+                    <p><strong>Action:</strong> Initially allowing participation as neutrals, the International Paralympic Committee (IPC) reversed course one day before the Games started, voting to **refuse** all entries from Russia and Belarus.</p>
+                    <p><strong>Impact:</strong> Athletes who had already traveled to Beijing were sent home. The decision was cited as necessary due to threat of withdrawal by other nations.</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="timeline-event reaction" data-year="Apr 2022" data-event-type="FIFA/UEFA Suspension">
+            <div class="timeline-content">
+                <span class="year-label">Mar/Apr 2022</span>
+                <p class="title">⚽ Football (Soccer) Suspension</p>
+                <div class="details">
+                    <p><strong>Action:</strong> FIFA and UEFA suspend all Russian club and national teams from their competitions indefinitely, including major tournaments like the World Cup and Champions League.</p>
+                    <p><strong>Impact:</strong> The Russian men's team was removed from the 2022 World Cup playoffs, and Russian clubs were barred from European competition, halting their international seasons.</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="timeline-event reaction" data-year="Jan 2023" data-event-type="IOC Pathway Discussion">
+            <div class="timeline-content">
+                <span class="year-label">Jan 2023</span>
+                <p class="title">🕊️ IOC Discusses "Neutral Athlete" Pathway</p>
+                <div class="details">
+                    <p><strong>Action:</strong> The IOC begins exploring a pathway for Russian/Belarusian athletes who have not actively supported the war to compete as neutral individuals, initially targeting Asian qualifiers for Paris 2024.</p>
+                    <p><strong>Impact:</strong> Marks a softening of the complete ban, but sparks immediate political opposition and threats of boycotts from Ukraine and its allies.</p>
+                </div>
+            </div>
+        </div>
+        
+        <div class="timeline-event reaction" data-year="Dec 2023" data-event-type="Paris 2024 Criteria">
+            <div class="timeline-content">
+                <span class="year-label">Dec 2023</span>
+                <p class="title">⚠️ IOC Confirms Strict Paris 2024 Rules</p>
+                <div class="details">
+                    <p><strong>Action:</strong> IOC formally confirms athletes must compete as **Individual Neutral Athletes (AINs)**, with no national symbols (flags, anthems, colors) allowed. Furthermore, athletes must not have actively supported the war.</p>
+                    <p><strong>Impact:</strong> Team sports from Russia and Belarus remain barred entirely. This restricts the total number of athletes who can participate and enforces strict neutrality standards.</p>
+                </div>
+            </div>
+        </div>
+
+    </div>
+</body>
+</html>
